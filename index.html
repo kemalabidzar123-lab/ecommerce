@@ -150,5 +150,37 @@ new MutationObserver(hilangBestSeller).observe(document.body, {
   subtree: true
 });
 </script>
+<style>
+@media(max-width:768px){
+  .kategori-scroll{
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    gap:10px !important;
+    padding:4px 16px 12px !important;
+    margin-left:-16px !important;
+    margin-right:-16px !important;
+    scrollbar-width:none !important;
+    -webkit-overflow-scrolling:touch !important;
+    scroll-snap-type:x proximity !important;
+  }
+  .kategori-scroll::-webkit-scrollbar{display:none !important}
+  .kategori-scroll a,
+  .kategori-scroll button{
+    flex:0 0 auto !important;
+    white-space:nowrap !important;
+    scroll-snap-align:start !important;
+  }
+}
+</style>
+
+<script>
+const tombolSemua = [...document.querySelectorAll("a, button")]
+  .find((el) => el.textContent.trim() === "Semua");
+if (tombolSemua) {
+  tombolSemua.parentElement.classList.add("kategori-scroll");
+}
+</script>
 </body>
 </html>

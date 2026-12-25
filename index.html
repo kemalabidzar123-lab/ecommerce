@@ -6,6 +6,8 @@
 <title>Latin Coffee and Brunch - GrabFood Style</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1226b8">
 </head>
 <body>
 
@@ -94,5 +96,8 @@
 </div>
 
 <script src="script.js"></script>
+<script>
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+</script>
 </body>
 </html>

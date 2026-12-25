@@ -99,5 +99,39 @@
 <script>
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 </script>
+<style>
+.button-diam{
+  animation:none !important;
+  transform:none !important;
+  transition:transform .3s ease, background .3s ease, color .3s ease, box-shadow .3s ease !important;
+}
+.button-diam:hover{
+  transform:translateY(-3px) scale(1.04) !important;
+  box-shadow:0 10px 22px rgba(29,46,214,.25) !important;
+}
+.button-diam:active{
+  transform:translateY(0) scale(.98) !important;
+}
+</style>
+
+<script>
+const teksButton = [
+  "Daftar Member",
+  "Daftar Akun",
+  "Semua",
+  "Latin Energy Series",
+  "Black Series",
+  "Non Coffee",
+  "Mocktail",
+  "Brunch"
+];
+
+document.querySelectorAll("a, button").forEach((el) => {
+  const teks = el.textContent.trim();
+  if (teksButton.some((t) => teks.includes(t))) {
+    el.classList.add("button-diam");
+  }
+});
+</script>
 </body>
 </html>

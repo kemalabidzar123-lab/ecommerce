@@ -133,5 +133,22 @@ document.querySelectorAll("a, button").forEach((el) => {
   }
 });
 </script>
+<script>
+function hilangBestSeller(){
+  document.querySelectorAll("div, span, p").forEach((el) => {
+    const teks = el.textContent.trim().toUpperCase();
+    if (teks === "BEST SELLER" || teks === "★ BEST SELLER" || teks === "⭐ BEST SELLER") {
+      el.style.display = "none";
+    }
+  });
+}
+hilangBestSeller();
+
+// Jaga-jaga kalo menu di-render ulang pas klik filter
+new MutationObserver(hilangBestSeller).observe(document.body, {
+  childList: true,
+  subtree: true
+});
+</script>
 </body>
 </html>

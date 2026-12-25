@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latin Coffee and Brunch - GrabFood Style</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <button class="back">←</button>
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="search" placeholder="Cari di Latin Coffee..." oninput="searchMenu()">
+    </div>
+    <button class="icon-btn" onclick="openModal('login')">👤</button>
+  </div>
+
+</header>
+
+<section class="resto">
+  <div class="slider">
+  <div class="slides" id="slides">
+    <div class="slide"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=1200"><div class="caption">⚡ Latin Energy Kopi Susu<span>Rp 18.000</span></div></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=1200"><div class="caption">🥟 Dimsum Ayam<span>Rp 18.000</span></div></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=1200"><div class="caption">🍗 Nasi Ayam Sambal Matah<span>Rp 20.000</span></div></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=1200"><div class="caption">🍹 Blue Ocean Mocktail<span>Rp 20.000</span></div></div>
+    <div class="slide"><img src="maca.jpg"><div class="caption">🍵 Matcha Latte<span>Rp 22.000</span></div></div>
+  </div>
+  <div class="dots" id="dots"></div>
+</div>
+  <div class="resto-info">
+    <div class="logo-hero">
+  <svg class="perahu kiri" viewBox="0 0 120 90" fill="none">
+    <path d="M6 48 L58 12 L112 48 L92 82 L24 82 Z" fill="white"/>
+    <path d="M6 48 L60 60 L112 48 M58 12 L60 60 L58 82 M24 82 L60 60 L92 82" stroke="#0a1f8f" stroke-width="5" stroke-linejoin="round"/>
+  </svg>
+
+  <h1>LATIN<small>COFFEE & BRUNCH</small></h1>
+
+  <svg class="perahu kanan" viewBox="0 0 120 90" fill="none">
+    <path d="M6 48 L58 12 L112 48 L92 82 L24 82 Z" fill="white"/>
+    <path d="M6 48 L60 60 L112 48 M58 12 L60 60 L58 82 M24 82 L60 60 L92 82" stroke="#0a1f8f" stroke-width="5" stroke-linejoin="round"/>
+  </svg>
+</div>
+<p style="letter-spacing:5px;font-weight:800;color:#ffd9d9">LATTE INDONESIA</p>
+    <p>Tempatmu isi energi dan tarik nafas sebelum kembali berlayar</p>
+    <p class="promo">🎟️ Diskon 10% buat Member Mahasiswa • Buru Bundling dengan Aplikasi</p>
+    <button class="btn-member" onclick="openModal('member')">⭐ Daftar Member</button>
+    <button class="btn-daftar" onclick="openModal('register')">Daftar Akun</button>
+  </div>
+</section>
+
+<nav class="kategori" id="kategori"></nav>
+<section class="bundling">
+  <div class="bundling-head">
+    <h2>🎁 Promo Bundling</h2>
+    <span>Hemat sampe 15rb!</span>
+  </div>
+  <div class="bundle-viewport">
+    <div class="bundle-track" id="bundle-track"></div>
+  </div>
+</section>
+<main id="menu-container"></main>
+<p id="kosong" style="display:none;text-align:center;padding:30px">Menu gak ketemu kang 😅</p>
+
+<div id="cart-bar" onclick="toggleCart()">
+  <span><b id="cart-count">0</b> item</span>
+  <b>Lihat Keranjang</b>
+  <span>Rp <b id="cart-total-bar">0</b></span>
+</div>
+
+<div id="cart-box" class="cart-box">
+  <h3>Keranjang Lo <span onclick="toggleCart()">✕</span></h3>
+  <div id="cart-items">Masih kosong</div>
+  <h4>Total: Rp <span id="cart-total">0</span></h4>
+  <button class="btn-wa" onclick="checkout()">Pesan Sekarang</button>
+</div>
+
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">✕</span>
+    <h2 id="modal-title">Masuk</h2>
+    <p id="modal-desc"></p>
+    <input type="text" id="nama" placeholder="Nama lengkap">
+    <input type="email" placeholder="Email">
+    <input type="password" placeholder="Password">
+    <input type="text" id="wa" placeholder="No WhatsApp" style="display:none">
+    <button class="btn-green full" onclick="submitForm()">Lanjut</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

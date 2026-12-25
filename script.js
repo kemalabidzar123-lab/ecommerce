@@ -1,9 +1,9 @@
 const categories = [
-  { id:"latin-energy", name:"⚡ Latin Energy Series" },
-  { id:"black", name:"🖤 Black Series" },
-  { id:"non-coffee", name:"🍵 Non Coffee" },
-  { id:"mocktail", name:"🍹 Mocktail" },
-  { id:"brunch", name:"🥟 Brunch" },
+  { id:"latin-energy", name:"Latin Energy Series" },
+  { id:"black", name:"Black Series" },
+  { id:"non-coffee", name:"Non Coffee" },
+  { id:"mocktail", name:"Mocktail" },
+  { id:"brunch", name:"Brunch" },
 ];
 
 const products = [
@@ -58,7 +58,7 @@ function render() {
       return `<div class="menu-item">
   <div class="foto-wrap">
     <img src="${p.img}">
-    ${p.best ? `<span class="stiker">⭐ BEST<br>SELLER</span>` : ""}
+    ${p.best ? `<span class="stiker">BEST<br>SELLER</span>` : ""}
   </div>
         <div class="menu-info">
           <h3>${p.name}</h3>
@@ -123,7 +123,7 @@ function openModal(mode){
   document.getElementById("wa").style.display = mode==="member" ? "block" : "none";
   if(mode==="login"){ document.getElementById("modal-title").innerText="Masuk"; document.getElementById("modal-desc").innerText="Masuk ke akun Latin Coffee lo."; }
   if(mode==="register"){ document.getElementById("modal-title").innerText="Daftar Akun"; document.getElementById("modal-desc").innerText="Bikin akun biar pesan lebih cepet."; }
-  if(mode==="member"){ document.getElementById("modal-title").innerText="⭐ Daftar Member"; document.getElementById("modal-desc").innerText="Benefit: diskon 10% semua menu, promo ulang tahun, info menu baru duluan."; }
+  if(mode==="member"){ document.getElementById("modal-title").innerText="Daftar Member"; document.getElementById("modal-desc").innerText="Benefit: diskon 10% semua menu, promo ulang tahun, info menu baru duluan."; }
   document.getElementById("modal").style.display="flex";
 }
 function closeModal(){ document.getElementById("modal").style.display="none"; }
@@ -173,7 +173,7 @@ track.innerHTML = [...bundles, ...bundles].map((b, i) => `
 
 function addBundle(i) {
   const b = bundles[i];
-  cartItems.push({ name: "🎁 " + b.name, price: b.price });
+  cartItems.push({ name: "" + b.name, price: b.price });
   updateCart();
   alert(b.name + " masuk keranjang! Hemat Rp " + (b.coret - b.price).toLocaleString("id-ID"));
 }

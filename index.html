@@ -219,5 +219,44 @@ function hilangBestSeller(){
 hilangBestSeller();
 setInterval(hilangBestSeller, 800);
 </script>
+<style>
+.kill-pseudo::before,
+.kill-pseudo::after{
+  content:none !important;
+  display:none !important;
+}
+</style>
+
+<script>
+function buruBestSeller(){
+  document.querySelectorAll("*").forEach((el) => {
+    // 1. Cek teks di CSS ::before / ::after
+    ["::before", "::after"].forEach((pseudo) => {
+      const isi = getComputedStyle(el, pseudo).content || "";
+      if (isi.toUpperCase().includes("BEST")) {
+        el.classList.add("kill-pseudo");
+      }
+    });
+
+    // 2. Cek kotak merah kecil yang nempel di pojok foto
+    const gaya = getComputedStyle(el);
+    const kotak = el.getBoundingClientRect();
+    const warna = gaya.backgroundColor.match(/\d+/g);
+
+    if (!warna) return;
+    const [r, g, b] = warna.map(Number);
+    const merah = r > 170 && g < 90 && b < 90;
+    const kecil = kotak.width > 20 && kotak.width < 150 &&
+                  kotak.height > 10 && kotak.height < 100;
+    const nempel = gaya.position === "absolute" || gaya.position === "fixed";
+
+    if (merah && kecil && nempel) {
+      el.style.setProperty("display", "none", "important");
+    }
+  });
+}
+buruBestSeller();
+setInterval(buruBestSeller, 800);
+</script>
 </body>
 </html>

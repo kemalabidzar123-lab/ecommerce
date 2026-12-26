@@ -97,5 +97,94 @@
 <script>
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 </script>
+<style>
+@media(max-width:768px){
+  .kategori-scroll{
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    gap:10px !important;
+    padding:4px 16px 12px !important;
+    margin-left:-16px !important;
+    margin-right:-16px !important;
+    scrollbar-width:none !important;
+    -webkit-overflow-scrolling:touch !important;
+    scroll-snap-type:x proximity !important;
+  }
+  .kategori-scroll::-webkit-scrollbar{display:none !important}
+  .kategori-scroll a,
+  .kategori-scroll button{
+    flex:0 0 auto !important;
+    white-space:nowrap !important;
+    scroll-snap-align:start !important;
+  }
+}
+</style>
+
+<script>
+const tombolSemua = [...document.querySelectorAll("a, button")]
+  .find((el) => el.textContent.trim() === "Semua");
+if (tombolSemua) {
+  tombolSemua.parentElement.classList.add("kategori-scroll");
+}
+</script>
+<style>
+.button-diam{
+  animation:none !important;
+  transform:none !important;
+  transition:transform .3s ease, background .3s ease, color .3s ease, box-shadow .3s ease !important;
+}
+.button-diam:hover{
+  transform:translateY(-3px) scale(1.04) !important;
+  box-shadow:0 10px 22px rgba(29,46,214,.25) !important;
+}
+.button-diam:active{
+  transform:translateY(0) scale(.98) !important;
+}
+</style>
+
+<script>
+const teksButton = [
+  "Daftar Member",
+  "Daftar Akun",
+  "Semua",
+  "Latin Energy Series",
+  "Black Series",
+  "Non Coffee",
+  "Mocktail",
+  "Brunch"
+];
+
+document.querySelectorAll("a, button").forEach((el) => {
+  const teks = el.textContent.trim();
+  if (teksButton.some((t) => teks.includes(t))) {
+    el.classList.add("button-diam");
+  }
+});
+</script>
+<script>
+function hilangBestSeller(){
+  document.querySelectorAll("*").forEach((el) => {
+    if (el.children.length > 2) return;
+    const teks = el.textContent
+      .replace(/\s+/g, " ")
+      .replace(/[★⭐]/g, "")
+      .trim()
+      .toUpperCase();
+    if (teks === "BEST SELLER") {
+      el.style.setProperty("display", "none", "important");
+    }
+  });
+}
+hilangBestSeller();
+setTimeout(hilangBestSeller, 500);
+setTimeout(hilangBestSeller, 1500);
+
+new MutationObserver(hilangBestSeller).observe(document.body, {
+  childList: true,
+  subtree: true
+});
+</script>
 </body>
 </html>

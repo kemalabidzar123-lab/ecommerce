@@ -186,5 +186,38 @@ new MutationObserver(hilangBestSeller).observe(document.body, {
   subtree: true
 });
 </script>
+<style>
+[class*="best" i],
+[class*="seller" i],
+[class*="badge-best" i]{
+  display:none !important;
+}
+</style>
+
+<script>
+function hilangBestSeller(){
+  document.querySelectorAll("*").forEach((el) => {
+    const teks = el.textContent.replace(/\s+/g, " ").toUpperCase();
+    const kotak = el.getBoundingClientRect();
+
+    if (
+      teks.includes("BEST") &&
+      teks.includes("SELLER") &&
+      kotak.width > 0 && kotak.width < 140 &&
+      kotak.height > 0 && kotak.height < 90
+    ) {
+      el.style.setProperty("display", "none", "important");
+      if (el.parentElement) {
+        const induk = el.parentElement.getBoundingClientRect();
+        if (induk.width < 140 && induk.height < 90) {
+          el.parentElement.style.setProperty("display", "none", "important");
+        }
+      }
+    }
+  });
+}
+hilangBestSeller();
+setInterval(hilangBestSeller, 800);
+</script>
 </body>
 </html>

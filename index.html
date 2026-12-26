@@ -182,31 +182,5 @@ if (tombolSemua) {
   tombolSemua.parentElement.classList.add("kategori-scroll");
 }
 </script>
-<script>
-function tukarPosisi(){
-  const tombolSemua = [...document.querySelectorAll("a, button")]
-    .find((el) => el.textContent.trim() === "Semua");
-  const judulPromo = [...document.querySelectorAll("h1, h2, h3, div, span")]
-    .find((el) => el.textContent.trim() === "Promo Bundling");
-  if (!tombolSemua || !judulPromo) return;
-
-  const kategori = tombolSemua.parentElement;
-
-  // Naik cari wadah Promo Bundling yang isinya sampe card paket
-  let bundling = judulPromo;
-  while (bundling.parentElement && !bundling.textContent.includes("Paket Energy Brunch")) {
-    bundling = bundling.parentElement;
-  }
-
-  // Pindahin kategori ke bawah bundling
-  if (bundling.nextElementSibling !== kategori) {
-    bundling.after(kategori);
-  }
-  kategori.style.marginTop = "24px";
-  kategori.style.marginBottom = "8px";
-}
-tukarPosisi();
-setTimeout(tukarPosisi, 600);
-</script>
 </body>
 </html>

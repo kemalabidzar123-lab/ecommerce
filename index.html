@@ -258,5 +258,21 @@ function buruBestSeller(){
 buruBestSeller();
 setInterval(buruBestSeller, 800);
 </script>
+<script>
+const kategori = ["Semua","Latin Energy Series","Black Series","Non Coffee","Mocktail","Brunch"];
+
+document.querySelectorAll("a, button").forEach((el) => {
+  if (kategori.includes(el.textContent.trim())) {
+    el.querySelectorAll("svg, img, i, span").forEach((icon) => {
+      if (!kategori.includes(icon.textContent.trim())) {
+        icon.style.setProperty("display", "none", "important");
+      }
+    });
+    el.style.display = "flex";
+    el.style.alignItems = "center";
+    el.style.justifyContent = "center";
+  }
+});
+</script>
 </body>
 </html>

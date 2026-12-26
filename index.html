@@ -353,5 +353,46 @@ function hilanginEmotKategori(){
 hilanginEmotKategori();
 setInterval(hilanginEmotKategori, 700);
 </script>
+<style>
+.judul-tanpa-emot::before,
+.judul-tanpa-emot::after{
+  content:none !important;
+  display:none !important;
+}
+</style>
+
+<script>
+function paksaHilanginEmot(){
+  const kategori = [
+    "Latin Energy Series",
+    "Black Series",
+    "Non Coffee",
+    "Mocktail",
+    "Brunch"
+  ];
+
+  document.querySelectorAll("h1, h2, h3, h4, a, button, span, div, p").forEach((el) => {
+    const teks = el.textContent.trim().replace(/\s+/g, " ");
+    const nama = kategori.find((k) => teks.includes(k));
+
+    // Cuma sasar elemen judulnya, bukan wadah gede yang isinya banyak
+    if (!nama || teks.length > nama.length + 6) return;
+
+    el.classList.add("judul-tanpa-emot");
+    if (el.textContent.trim() !== nama) {
+      el.textContent = nama;
+    }
+
+    // Emotnya mungkin saudara persis di sebelah kiri judul
+    const kiri = el.previousElementSibling;
+    if (kiri && kiri.textContent.trim().length <= 3 &&
+        !/[A-Za-z0-9]/.test(kiri.textContent)) {
+      kiri.style.setProperty("display", "none", "important");
+    }
+  });
+}
+paksaHilanginEmot();
+setInterval(paksaHilanginEmot, 600);
+</script>
 </body>
 </html>

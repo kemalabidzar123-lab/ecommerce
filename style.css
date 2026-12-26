@@ -94,3 +94,8 @@ main{padding:4px 18px}
   .section-title{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){.slides{transition:none}}
+
+/* Tombol bergerak hanya saat disentuh kursor */
+button{transition:transform .2s ease}
+@media(hover:hover){button:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){button,button:hover{transition:none;transform:none}}

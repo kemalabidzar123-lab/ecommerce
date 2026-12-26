@@ -320,5 +320,38 @@ function hilangKategori(){
 hilangKategori();
 setInterval(hilangKategori, 800);
 </script>
+<script>
+function hilanginEmotKategori(){
+  const kategori = [
+    "Latin Energy Series",
+    "Black Series",
+    "Non Coffee",
+    "Mocktail",
+    "Brunch"
+  ];
+
+  document.querySelectorAll("h1, h2, h3, h4, a, button, span, div").forEach((el) => {
+    const teks = el.textContent.trim();
+    const cocok = kategori.some((nama) => teks.includes(nama));
+    if (!cocok) return;
+
+    el.childNodes.forEach((node) => {
+      if (node.nodeType === 3) {
+        node.textContent = node.textContent
+          .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "")
+          .trimStart();
+      }
+    });
+
+    // Kalo emotnya berupa elemen ikon/svg terpisah di depan teks
+    el.querySelectorAll("svg, i, img").forEach((ikon) => {
+      const sebelumTeks = ikon.compareDocumentPosition(el) ;
+      if (ikon.parentElement === el) ikon.remove();
+    });
+  });
+}
+hilanginEmotKategori();
+setInterval(hilanginEmotKategori, 700);
+</script>
 </body>
 </html>

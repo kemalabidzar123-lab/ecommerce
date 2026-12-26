@@ -285,5 +285,40 @@ function hilangKategori(){
 hilangKategori();
 setInterval(hilangKategori, 800);
 </script>
+<script>
+function hilangKategori(){
+  const kategori = [
+    "Semua",
+    "Latin Energy Series",
+    "Black Series",
+    "Non Coffee",
+    "Mocktail",
+    "Brunch"
+  ];
+
+  document.querySelectorAll("a, button, div, span, li").forEach((el) => {
+    const teks = el.textContent.replace(/\s+/g, " ").trim();
+    const kotak = el.getBoundingClientRect();
+
+    if (
+      kategori.includes(teks) &&
+      kotak.width > 0 && kotak.width < 260 &&
+      kotak.height > 0 && kotak.height < 120
+    ) {
+      el.style.setProperty("display", "none", "important");
+
+      const induk = el.parentElement;
+      if (induk) {
+        const kotakInduk = induk.getBoundingClientRect();
+        if (kotakInduk.width < 280 && kotakInduk.height < 140) {
+          induk.style.setProperty("display", "none", "important");
+        }
+      }
+    }
+  });
+}
+hilangKategori();
+setInterval(hilangKategori, 800);
+</script>
 </body>
 </html>

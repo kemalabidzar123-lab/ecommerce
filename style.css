@@ -99,3 +99,14 @@ main{padding:4px 18px}
 button{transition:transform .2s ease}
 @media(hover:hover){button:hover{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){button,button:hover{transition:none;transform:none}}
+/* Tombol diam, bergerak hanya saat kena kursor */
+button, .kategori button, .btn-member, .btn-daftar, .btn-bundle, #cart-bar {
+  animation: none !important;
+  transform: none !important;
+  transition: transform .2s ease !important;
+}
+@media (hover: hover) {
+  button:hover, .kategori button:hover, .btn-member:hover, .btn-daftar:hover, .btn-bundle:hover {
+    transform: translateY(-3px) !important;
+  }
+}

@@ -1,0 +1,27 @@
+.pay{display:none;position:fixed;inset:0;z-index:500;background:#f2f6ff;color:#0a1f8f;overflow-y:auto}
+.pay.buka{display:block}
+.pay-wrap{max-width:960px;margin:0 auto;padding:0 18px 32px}
+.pay-head{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:3px solid #1226b8}
+.pay-head h2{font-size:22px}
+.pay-grid{display:grid;gap:16px;margin-top:16px}
+.pay-box{background:#fff;border:1px solid #d7defa;border-radius:12px;padding:18px}
+.pay-box + .pay-box{margin-top:16px}
+.pay h3{font-size:17px;margin-bottom:12px}
+.pay-input{display:block;width:100%;padding:13px;margin-top:10px;border:1px solid #c5ceee;border-radius:8px;font-size:15px}
+.pay-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0}
+.pay-row.total{border-top:2px solid #0a1f8f;margin-top:8px;padding-top:12px;font-size:20px;font-weight:800}
+.pay fieldset{border:0}
+.pay legend{font-weight:700;margin:14px 0 6px}
+.opsi{display:flex;gap:12px;align-items:center;padding:13px;margin-top:8px;border:2px solid #d7defa;border-radius:8px;cursor:pointer}
+.opsi:has(input:checked){border-color:#1226b8;background:#eef2ff}
+.opsi input{accent-color:#1226b8;width:18px;height:18px}
+.pay button{animation:none;border:2px solid #1226b8;background:#fff;color:#1226b8;border-radius:8px;padding:10px 16px;font-weight:700;font-size:15px;cursor:pointer}
+.pay button.utama{width:100%;margin-top:14px;padding:15px;background:#1226b8;color:#fff}
+.pay button:hover,.pay button:active{transform:none !important;box-shadow:none}
+.pay button::after{display:none}
+.pay :focus-visible{outline:3px solid #0a1f8f;outline-offset:2px}
+.pay-error{color:#b00020;margin-top:10px;min-height:20px}
+.pay-qr{width:220px;height:220px;margin:16px auto;border:2px dashed #1226b8;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+.pay-status{max-width:460px;margin:20px auto;text-align:center}
+.pay-status .angka{font-size:30px;font-weight:800;margin:8px 0}
+@media(min-width:800px){.pay-grid{grid-template-columns:1.3fr 1fr;align-items:start}}

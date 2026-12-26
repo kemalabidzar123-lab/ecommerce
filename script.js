@@ -7,15 +7,15 @@ const categories = [
 ];
 
 const products = [
-  { name:"Latin Energy Kopi Susu", best:true, cat:"latin-energy", desc:"Es kopi susu signature Latin, creamy dan nendang.", price:18000, img:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500" },
+  { name:"Latin Energy Kopi Susu", cat:"latin-energy", desc:"Es kopi susu signature Latin, creamy dan nendang.", price:18000, img:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500" },
   { name:"Latin Caramel Energy", cat:"latin-energy", desc:"Kopi susu karamel, manisnya pas.", price:23000, img:"https://images.unsplash.com/photo-1541167760496-1628856ab772?w=500" },
   { name:"Latin Hazelnut Energy", cat:"latin-energy", desc:"Kopi susu hazelnut favorit pelanggan.", price:23000, img:"https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=500" },
 
   { name:"Americano Black", cat:"black", desc:"Hitam, bold, tanpa gula tambahan.", price:15000, img:"https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500" },
-  { name:"Espresso Black", best:true, cat:"black", desc:"Double shot buat yang butuh melek.", price:12000, img:"https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=500" },
+  { name:"Espresso Black", cat:"black", desc:"Double shot buat yang butuh melek.", price:12000, img:"https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=500" },
   { name:"Cold Brew Black", cat:"black", desc:"Diseduh dingin 12 jam, smooth banget.", price:20000, img:"https://images.unsplash.com/photo-1517959105821-eaf2591984ca?w=500" },
 
-  { name:"Matcha Latte", best:true, cat:"non-coffee", desc:"Matcha premium dengan susu segar.", price:22000, img:"https://images.unsplash.com/photo-1536013455962-2b7a5c2b8e0f?w=500" },
+  { name:"Matcha Latte", cat:"non-coffee", desc:"Matcha premium dengan susu segar.", price:22000, img:"https://images.unsplash.com/photo-1536013455962-2b7a5c2b8e0f?w=500" },
   { name:"Red Velvet", cat:"non-coffee", desc:"Manis, creamy, warna cantik.", price:20000, img:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500" },
   { name:"Coklat Latin", cat:"non-coffee", desc:"Coklat pekat, gak bikin enek.", price:18000, img:"https://images.unsplash.com/photo-1542990253-a781e04c0082?w=500" },
 
@@ -23,12 +23,12 @@ const products = [
   { name:"Virgin Mojito", cat:"mocktail", desc:"Mint dan lemon, super fresh.", price:20000, img:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500" },
 
   { name:"Dimsum Ayam (4 pcs)", cat:"brunch", desc:"Dimsum ayam juicy plus saus sambal.", price:18000, img:"https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=500" },
-  { name:"Pao Salted Egg", best:true, cat:"brunch", desc:"Pao lembut isi telur asin lumer.", price:12000, img:"https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=500" },
+  { name:"Pao Salted Egg", cat:"brunch", desc:"Pao lembut isi telur asin lumer.", price:12000, img:"https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=500" },
   { name:"Pao Taro", cat:"brunch", desc:"Pao taro manis lembut.", price:10000, img:"https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=500" },
   { name:"Pao Ayam", cat:"brunch", desc:"Pao isi ayam gurih.", price:10000, img:"https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=500" },
   { name:"Nasi Ayam Sambal Matah", cat:"brunch", desc:"Ayam crispy sambal matah segar.", sizes:{Reguler:20000,Large:28000}, img:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=500" },
   { name:"Nasi Ayam Sambal Merah", cat:"brunch", desc:"Pedas nampol sambal merah.", sizes:{Reguler:18000,Large:26000}, img:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=500" },
-  { name:"Nasi Ayam Sambal Hijau", cat:"brunch", desc:"Sambal hijau gurih pedas.", sizes:{Reguler:18000,Large:26000}, img:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=5₀₀" }
+  { name:"Nasi Ayam Sambal Hijau", cat:"brunch", desc:"Sambal hijau gurih pedas.", sizes:{Reguler:18000,Large:26000}, img:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=500" }
   
 ];
 
@@ -58,7 +58,6 @@ function render() {
       return `<div class="menu-item">
   <div class="foto-wrap">
     <img src="${p.img}">
-    ${p.best ? `<span class="stiker">BEST<br>SELLER</span>` : ""}
   </div>
         <div class="menu-info">
           <h3>${p.name}</h3>
@@ -128,7 +127,7 @@ function openModal(mode){
 }
 function closeModal(){ document.getElementById("modal").style.display="none"; }
 function submitForm(){
-  alert(modeForm==="member" ? "Selamat! Lo resmi jadi Member Latin Coffee 🎉" : "Berhasil! Selamat datang di Latin Coffee.");
+  alert(modeForm==="member" ? "Selamat! Lo resmi jadi Member Latin Coffee." : "Berhasil! Selamat datang di Latin Coffee.");
   closeModal();
 }
 
@@ -160,14 +159,13 @@ const bundles = [
 ];
 
 const track = document.getElementById("bundle-track");
-// digandain 2x biar slide-nya nyambung terus gak putus
-track.innerHTML = [...bundles, ...bundles].map((b, i) => `
+track.innerHTML = bundles.map((b, i) => `
   <div class="bundle-card">
     <img src="${b.img}">
     <h3>${b.name}</h3>
     <p>${b.desc}</p>
     <div class="bundle-price"><s>Rp ${b.coret.toLocaleString("id-ID")}</s><b>Rp ${b.price.toLocaleString("id-ID")}</b></div>
-    <button class="btn-bundle" onclick="addBundle(${i % bundles.length})">Ambil Promo Ini</button>
+    <button class="btn-bundle" onclick="addBundle(${i})">Ambil Promo Ini</button>
   </div>
 `).join("");
 

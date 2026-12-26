@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Latin Coffee and Brunch - GrabFood Style</title>
+<title>Latin Coffee and Brunch</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="payment.css">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1226b8">
 </head>
@@ -13,12 +14,10 @@
 
 <header>
   <div class="top">
-    <button class="back">←</button>
     <div class="search-box">
-      <span></span>
       <input type="text" id="search" placeholder="Cari di Latin Coffee..." oninput="searchMenu()">
     </div>
-    <button class="icon-btn" onclick="openModal('login')">👤</button>
+    <button class="icon-btn" onclick="openModal('login')">Masuk</button>
   </div>
 
 </header>
@@ -30,7 +29,7 @@
     <div class="slide"><img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=1200"><div class="caption">Dimsum Ayam<span>Rp 18.000</span></div></div>
     <div class="slide"><img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=1200"><div class="caption">Nasi Ayam Sambal Matah<span>Rp 20.000</span></div></div>
     <div class="slide"><img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=1200"><div class="caption">Blue Ocean Mocktail<span>Rp 20.000</span></div></div>
-    <div class="slide"><img src="maca.jpg"><div class="caption">🍵 Matcha Latte<span>Rp 22.000</span></div></div>
+    <div class="slide"><img src="maca.jpg"><div class="caption">Matcha Latte<span>Rp 22.000</span></div></div>
   </div>
   <div class="dots" id="dots"></div>
 </div>
@@ -48,9 +47,8 @@
     <path d="M6 48 L60 60 L112 48 M58 12 L60 60 L58 82 M24 82 L60 60 L92 82" stroke="#0a1f8f" stroke-width="5" stroke-linejoin="round"/>
   </svg>
 </div>
-<p style="letter-spacing:5px;font-weight:800;color:#ffd9d9">LATTE INDONESIA</p>
     <p>Tempatmu isi energi dan tarik nafas sebelum kembali berlayar</p>
-    <p class="promo">Diskon 10% buat Member Mahasiswa • Buru Bundling dengan Aplikasi</p>
+    <p class="promo">Diskon 10% untuk member mahasiswa. Cek juga promo bundling.</p>
     <button class="btn-member" onclick="openModal('member')">Daftar Member</button>
     <button class="btn-daftar" onclick="openModal('register')">Daftar Akun</button>
   </div>
@@ -60,7 +58,6 @@
 <section class="bundling">
   <div class="bundling-head">
     <h2>Promo Bundling</h2>
-    <span>Hemat sampe 15rb!</span>
   </div>
   <div class="bundle-viewport">
     <div class="bundle-track" id="bundle-track"></div>
@@ -96,91 +93,9 @@
 </div>
 
 <script src="script.js"></script>
+<script src="payment.js"></script>
 <script>
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
-</script>
-<style>
-.button-diam{
-  animation:none !important;
-  transform:none !important;
-  transition:transform .3s ease, background .3s ease, color .3s ease, box-shadow .3s ease !important;
-}
-.button-diam:hover{
-  transform:translateY(-3px) scale(1.04) !important;
-  box-shadow:0 10px 22px rgba(29,46,214,.25) !important;
-}
-.button-diam:active{
-  transform:translateY(0) scale(.98) !important;
-}
-</style>
-
-<script>
-const teksButton = [
-  "Daftar Member",
-  "Daftar Akun",
-  "Semua",
-  "Latin Energy Series",
-  "Black Series",
-  "Non Coffee",
-  "Mocktail",
-  "Brunch"
-];
-
-document.querySelectorAll("a, button").forEach((el) => {
-  const teks = el.textContent.trim();
-  if (teksButton.some((t) => teks.includes(t))) {
-    el.classList.add("button-diam");
-  }
-});
-</script>
-<script>
-function hilangBestSeller(){
-  document.querySelectorAll("div, span, p").forEach((el) => {
-    const teks = el.textContent.trim().toUpperCase();
-    if (teks === "BEST SELLER" || teks === "★ BEST SELLER" || teks === "⭐ BEST SELLER") {
-      el.style.display = "none";
-    }
-  });
-}
-hilangBestSeller();
-
-// Jaga-jaga kalo menu di-render ulang pas klik filter
-new MutationObserver(hilangBestSeller).observe(document.body, {
-  childList: true,
-  subtree: true
-});
-</script>
-<style>
-@media(max-width:768px){
-  .kategori-scroll{
-    display:flex !important;
-    flex-wrap:nowrap !important;
-    overflow-x:auto !important;
-    overflow-y:hidden !important;
-    gap:10px !important;
-    padding:4px 16px 12px !important;
-    margin-left:-16px !important;
-    margin-right:-16px !important;
-    scrollbar-width:none !important;
-    -webkit-overflow-scrolling:touch !important;
-    scroll-snap-type:x proximity !important;
-  }
-  .kategori-scroll::-webkit-scrollbar{display:none !important}
-  .kategori-scroll a,
-  .kategori-scroll button{
-    flex:0 0 auto !important;
-    white-space:nowrap !important;
-    scroll-snap-align:start !important;
-  }
-}
-</style>
-
-<script>
-const tombolSemua = [...document.querySelectorAll("a, button")]
-  .find((el) => el.textContent.trim() === "Semua");
-if (tombolSemua) {
-  tombolSemua.parentElement.classList.add("kategori-scroll");
-}
 </script>
 </body>
 </html>
